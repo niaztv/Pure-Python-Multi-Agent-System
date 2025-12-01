@@ -41,6 +41,14 @@ python -m pytest
 - **Orchestrator:** Declarative plan (`PlanStep` list) walks research → analysis → summary → verification and returns a final dict with summary, verification result, and raw outputs for traceability. Both sync (`run`) and async (`run_async`) entrypoints are available.
 - **Configuration:** Tunables live in `config.py` (confidence defaults, verification thresholds).
 
+## Design decisions
+
+- **String-only agent interfaces:** Agents keep `process(input: str)` per requirement; JSON serialization/deserialization keeps typed payloads flowing between steps.
+- **Pydantic models everywhere:** Structured, validated outputs replace dataclasses/TypedDict for clarity and metadata handling.
+- **Declarative orchestration plan:** A `PlanStep` DAG drives sequencing and dependency checks, with verification running asynchronously.
+- **Mock prompt templates:** `PromptTemplate` injects LLM-like prompts without pulling in template libraries.
+- **Verification fan-out:** Verifiers run concurrently with weighting, variance-based disagreement, and retry/backoff for resilience.
+
 ## Verification Logic 
 
 - **Structure:** Verifiers share a common async interface (`BaseVerifier.verify(...)`) returning a Pydantic `VerifierResult` (score, passed flag, reasoning, verifier_id). The orchestrator holds a list of verifiers and runs them concurrently via `asyncio.gather`.
@@ -55,6 +63,6 @@ python -m pytest
 - `agents/` – individual agent implementations and base protocol.
 - `verification/base.py` – verifier interface and Pydantic result model.
 - `verification/verifier.py` – verification agent + default coverage/alignment verifier.
-- `models.py` – shared dataclasses.
+- `models.py` – shared Pydantic models.
 - `tests/test_workflow.py` – unit tests for agents, verification, and the orchestrator.
 - `pyproject.toml` – Python version and optional dev dependency metadata.

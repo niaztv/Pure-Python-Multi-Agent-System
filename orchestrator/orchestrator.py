@@ -59,6 +59,7 @@ class Orchestrator:
             if step.name == "verification":
                 outputs[step.name] = await self._run_verification_async(outputs, cleaned)
             else:
+                # Keep agent interfaces sync but avoid blocking event loop by offloading to threads.
                 outputs[step.name] = await asyncio.to_thread(step.runner, outputs, cleaned)
 
         research_output = outputs["research"]
