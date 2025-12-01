@@ -1,0 +1,13 @@
+[project]
+name = "pure-python-multi-agent"
+version = "0.1.0"
+description = "Pure Python multi-agent orchestration demo with verification."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.12,<3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
