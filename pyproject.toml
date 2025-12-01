@@ -11,3 +11,7 @@ dev = ["pytest>=8.0"]
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["agents", "verification", "orchestrator"]
+py-modules = ["config", "models", "prompts", "main"]
